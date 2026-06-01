@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>🎂 给十八岁的曾远航</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #333;
+        }
+
+        /* 星空背景 */
+        .star-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: var(--opacity); transform: scale(1); }
+        }
+
+        /* 流星 */
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.8), rgba(255,255,255,0));
+            animation: shoot 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            100% { transform: translateX(-300px) translateY(300px); opacity: 0; }
+        }
+
+        /* 封面页 */
+        .cover-page {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .cover-page.hidden {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .cover-content {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .cover-icon {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: floatIcon 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .cover-title {
+            font-size: 32px;
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .cover-subtitle {
+            font-size: 16px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 50px;
+            line-height: 1.6;
+        }
+
+        .enter-btn {
+            background: linear-gradient(45deg, #e94560, #ff6b6b);
+            border: none;
+            padding: 18px 50px;
+            font-size: 20px;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(233,69,96,0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-btn:active {
+            transform: scale(0.95);
+        }
+
+        .music-note {
+            margin-top: 20px;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .music-note span {
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* 主页面 */
+        .main-page {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        .main-page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .birthday-cake {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: cakeFloat 2s ease-in-out infinite;
+            display: inline-block;
+            position: relative;
+        }
+
+        .cake-flame {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            animation: flame 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes flame {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.2); }
+        }
+
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .main-title {
+            font-size: 28px;
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.3);
+        }
+
+        .main-subtitle {
+            font-size: 16px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+        }
+
+        .open-letter-btn {
+            background: linear-gradient(45deg, #533483, #e94560);
+            border: none;
+            padding: 16px 45px;
+            font-size: 18px;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(83,52,131,0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .open-letter-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 音乐控制 */
+        .music-control {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            padding: 8px 16px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .music-control.active {
+            display: flex;
+        }
+
+        .music-control .wave {
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+            height: 15px;
+        }
+
+        .music-control .wave span {
+            width: 2px;
+            background: #ffd700;
+            border-radius: 2px;
+            animation: soundWave 1s ease-in-out infinite;
+        }
+
+        .music-control .wave span:nth-child(1) { height: 6px; animation-delay: 0s; }
+        .music-control .wave span:nth-child(2) { height: 12px; animation-delay: 0.1s; }
+        .music-control .wave span:nth-child(3) { height: 8px; animation-delay: 0.2s; }
+        .music-control .wave span:nth-child(4) { height: 14px; animation-delay: 0.3s; }
+
+        @keyframes soundWave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.4); }
+        }
+
+        .music-control.paused .wave span {
+            animation: none;
+            height: 3px !important;
+            opacity: 0.5;
+        }
+
+        /* 信件弹窗 */
+        .letter-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(15px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 500;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 20px;
+        }
+
+        .letter-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .letter-card {
+            background: linear-gradient(135deg, #fff9f0 0%, #fff0f5 100%);
+            width: 100%;
+            max-width: 650px;
+            max-height: 85vh;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            transform: scale(0.8) translateY(30px);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+            position: relative;
+            border: 2px solid rgba(255,182,193,0.3);
+        }
+
+        .letter-overlay.show .letter-card {
+            transform: scale(1) translateY(0);
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed rgba(233,69,96,0.2);
+        }
+
+        .letter-emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .letter-title {
+            font-size: 24px;
+            color: #e94560;
+            font-weight: bold;
+        }
+
+        .letter-date {
+            color: #999;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .letter-body {
+            line-height: 2;
+            color: #444;
+            font-size: 15px;
+        }
+
+        .letter-body p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .salutation {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 20px !important;
+        }
+
+        .highlight-text {
+            color: #e94560;
+            font-weight: bold;
+            background: linear-gradient(120deg, rgba(233,69,96,0.1) 0%, rgba(233,69,96,0.1) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 30%;
+            background-position: 0 88%;
+            padding: 0 3px;
+        }
+
+        .english-quote {
+            font-style: italic;
+            color: #666;
+            text-align: center !important;
+            margin: 25px 0 !important;
+            font-size: 14px;
+            border-left: 3px solid #e94560;
+            padding-left: 15px !important;
+            background: rgba(233,69,96,0.05);
+            border-radius: 0 10px 10px 0;
+            padding: 15px !important;
+        }
+
+        .signature-name {
+            text-align: right !important;
+            color: #e94560;
+            font-weight: bold;
+            margin-top: 30px !important;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(233,69,96,0.1);
+            color: #e94560;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:active {
+            background: rgba(233,69,96,0.2);
+            transform: scale(0.9);
+        }
+
+        /* 礼花 */
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            top: -10px;
+            animation: confettiFall linear forwards;
+            z-index: 400;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* 底部装饰 */
+        .footer-decor {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255,255,255,0.3);
+            font-size: 12px;
+        }
+
+        /* 滚动条美化 */
+        .letter-card::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .letter-card::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .letter-card::-webkit-scrollbar-thumb {
+            background: rgba(233,69,96,0.3);
+            border-radius: 3px;
+        }
+
+        @media (max-width: 480px) {
+            .cover-title { font-size: 26px; }
+            .cover-icon { font-size: 80px; }
+            .main-title { font-size: 24px; }
+            .letter-card { padding: 20px; }
+            .letter-title { font-size: 20px; }
+            .letter-body { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="star-bg" id="starBg"></div>
+
+    <!-- 音乐控制 -->
+    <div class="music-control paused" id="musicControl" onclick="toggleMusic()">
+        <span id="musicIcon">🎵</span>
+        <div class="wave" id="musicWave">
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <span id="musicText">十年</span>
+    </div>
+
+    <!-- 封面页 -->
+    <div class="cover-page" id="coverPage">
+        <div class="cover-content">
+            <div class="cover-icon">🎂</div>
+            <h1 class="cover-title">十八岁生日快乐</h1>
+            <p class="cover-subtitle">
+                给曾远航<br>
+                这是一封写了九年的信
+            </p>
+            <button class="enter-btn" onclick="enterPage()">✨ 点击开启</button>
+            <div class="music-note">
+                <span>🎵</span> 将播放《十年》<span>🎵</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主页面 -->
+    <div class="main-page" id="mainPage">
+        <div class="main-content">
+            <div class="birthday-cake">
+                🎂
+                <span class="cake-flame">🔥</span>
+            </div>
+            <h2 class="main-title">Happy Birthday</h2>
+            <p class="main-subtitle">
+                十八岁的曾远航<br>
+                愿你明媚、张扬、盛大欢愉
+            </p>
+            <button class="open-letter-btn" onclick="openLetter()">💌 拆开这封信</button>
+            <div class="footer-decor">
+                刘思琪 · 2026.6.1 · 相识第3560天
+            </div>
+        </div>
+    </div>
+
+    <!-- 信件弹窗 -->
+    <div class="letter-overlay" id="letterOverlay" onclick="closeLetter(event)">
+        <div class="letter-card" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeLetter()">&times;</button>
+            <div class="letter-header">
+                <div class="letter-emoji">🎂💌🎓</div>
+                <h3 class="letter-title">给十八岁的你</h3>
+                <div class="letter-date">2026年6月1日 · 高考前五天</div>
+            </div>
+            <div class="letter-body">
+                <p class="salutation">To 十八岁的曾远航：</p>
+                <p>我最最最最好的朋友，世界的零点，正为<span class="highlight-text">十八岁</span>的你而停留，首先肯定是先跟你说一声<span class="highlight-text">生日快乐</span>啦！恭喜你！终于走到了人生的第一个转折点，成为一个合格的成年人啦！</p>
+                <p>今天是我们认识的第3560天也就是九年第九个月，其实我并不知道我该说些什么，此刻的我刚写完一套数学卷子，距离高考还有五天，窗外闷热的空气就像是一团雾一样压在我的心上，纠结许久我还是提笔写下了这些文字。很难想象，寒窗苦读十二年，我们居然相伴快要<span class="highlight-text">十年</span>了，从小学三年级，到初中三年异校，再到现在高中的一年见一次面，我们的友谊始终如潺潺流水般细水长流。我们可以从小小的一次挫折中互相鼓励，也可以在困难面前相互拉扯，我听过你凌晨四点在为喜欢的人而暗自伤神，你也见过我在凌晨三点为成绩而焦虑得睡不着觉。<span class="highlight-text">十年</span>来我们身边已经走过许许多多的人，像我们这样一直坚持下来的实则是少之又少，这也是为什么我异常地珍惜我们的友谊。</p>
+                <p>其实我也曾想过<span class="highlight-text">十八岁</span>的我们会是什么样子的，会像是小时候小说中青春洋溢的学霸闺蜜吗？亦或是互相成为对方父母口中熟悉而且放心的名字？又或是每天上下学一起学习的搭子？但是好像现实并不是这样的，<span class="highlight-text">十八岁</span>的我们没有电视剧与小说里那样美好的高中，亦没有学霸闺蜜那样顶尖的成绩，更没有考上同一所高中，但好在我们的<span class="highlight-text">友谊长存</span>，并没有随着时间的流逝而消逝，也没有因为新环境的改变而变得无话可说。我曾担心过，我们的友谊会不会因为太久没有联系而消失，关系会不会因为我们两个都谈恋爱了而疏远，幸得上天垂怜，我们的友谊都不会影响对方。</p>
+                <p>在<span class="highlight-text">十八岁</span>来临之际，我们人生中一个最特殊的一场考试也即将来临，苦读十二年其实也只是为了这一刻。虽然扪心自问我们两这三年并没有苦读，但是在学校学习的日子也是真真切切的痛苦，我仍记得那天我在医院拿药的时候你给我发来信息说你想考大学的那一刻我的讶异，其实我一直很羡慕你，你一直都以自己的开心快乐为第一准则，而不是像我一样始终是被推着走。他们说北中好，那我就考北中，他们说国外好，我就放弃从前的所有荣誉跟他们出国，我的人生中一大半的选择都不是为我自己而做的，但在你身上我看到了那种真正的青春洋溢的气息，所以我亲爱的朋友，请不要在高考来临之际后悔你所做的选择，也不要担心你的成绩。因为即使现在担心也来不及了，现在说这些已经没有意义，最后五天这一切都该结束了，不是吗？现在的担忧没办法为你挽回一分，也不能为你带来更好的成绩，那不如选择享受最后的五天，他们总说，高中考差了人生也就结束了。可我并不这么觉得，如果说大学是人生的寒暑假的话，那我觉得高中早六晚十，披星戴月的日子，就是那寒暑假前的期末考。一次期末考试只会影响你寒暑假过的是否更加舒服，但是他并不影响你那一整年的幸福和开心。与其畏手畏脚，不如放手一搏，说不定<span class="highlight-text">幸运之神</span>会眷顾我们呢？我的好朋友，最后的五天不如抽空去享受一下高考前的夕阳，不如再看看那些你一辈子不会再见面的卷子。</p>
+                <p>如果说我的人生像是一个提线木偶，那么你就是为提线木偶带来灵魂的那个人。我无法用一个词语来形容我们的关系，我只能说人的宿命是爱和失去，但我很庆幸我身边会一直有你相伴。在我的人生中一直在失去一些东西，特别是在我广泛的交际背后，我无法分清善与伪善，就像是我真心把那个人当作好朋友可惜他却将我比作邪恶恋陪姐。而你在我从未提起过我在为谁而伤心时，却能准确说出他的名字，并且开解我。虽然说我们的成绩都不算好，但是这说只有成绩好才能做一个值得被尊重的人的？我始终认为，我们在彼此身边的互助与陪伴，就像是春天对于种子一般，无论是下雨还是放晴都足以被尊重。</p>
+                <p>在这最值得庆贺的一天，或许我该给你很多的祝福和陪伴。我该许下：希望你不再因为一些不确定而悲惶整日；希望你每一次勇敢都是正确的决心….."春有春的脚步，新叶花开，生机盎然。你有你的路途，自由行走，明亮坦荡。"我希望你像新叶一样，有生长的勇气。不畏风雨，勇敢前行。这些劝慰和祝福我能说无数，但这一次，我并不想祝愿你什么。我希望你往后的日子皆自由，我知道你有你自己喜欢的山川，有你自己想要越过的河流，不会因为我的几句好话就转衰为欢。曾远航，世事多坚韧，但你有你恳切的等。被命运攥紧的<span class="highlight-text">十八岁</span>，可以迷茫，也可以重来。愿你走在自己的方向上，步履坚定。第十八年，我祝你<span class="highlight-text">明媚、张扬、盛大欢愉</span></p>
+                <p><span class="highlight-text">高考加油</span>，一切顺利。我们终会抵达梦想的彼岸。</p>
+                <p class="english-quote">Encountering a kindred soul is spring's own touch, whenceforth perpetual light abides.</p>
+                <p class="signature-name">刘思琪<br>2026.6.1</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== Web Audio API 合成《十年》旋律 =====
+        let audioCtx = null;
+        let isPlaying = false;
+        let musicTimer = null;
+        let currentNoteIndex = 0;
+
+        // 《十年》简化旋律 (G大调)
+        // 原曲: 如果那两个字没有颤抖 -> 3 5 3 2 1 7 1 2 3...
+        const melody = [
+            // 前奏
+            { note: 'G4', duration: 0.6 }, { note: 'A4', duration: 0.6 },
+            // 第一句: 如果那两个字没有颤抖
+            { note: 'B4', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'F4s', duration: 0.2 },
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'D5', duration: 0.6 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 1.0 },
+            // 第二句: 我不会发现我难受
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 0.6 },
+            { note: 'D4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 第三句: 怎么说出口
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 第四句: 也不过是分手
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 0.6 },
+            { note: 'D4', duration: 0.6 }, { note: 'E4', duration: 1.2 },
+            // 间奏
+            { note: 'G4', duration: 0.6 }, { note: 'B4', duration: 0.6 },
+            { note: 'D5', duration: 0.6 }, { note: 'B4', duration: 0.6 },
+            // 第五句: 如果对于明天没有要求
+            { note: 'B4', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'F4s', duration: 0.2 },
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'D5', duration: 0.6 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 1.0 },
+            // 第六句: 牵牵手就像旅游
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 0.6 },
+            { note: 'D4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 第七句: 成千上万个门口
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 1.0 },
+            // 第八句: 总有一个人要先走
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 0.6 },
+            { note: 'D4', duration: 0.6 }, { note: 'E4', duration: 1.2 },
+            // 高潮前: 怀抱既然不能逗留
+            { note: 'D5', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 0.6 },
+            { note: 'D4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 何不在离开的时候
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 一边享受一边泪流
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.6 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.2 },
+            // 十年之前
+            { note: 'D5', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 我不认识你
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 你不属于我
+            { note: 'D4', duration: 0.4 }, { note: 'E4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 我们还是一样
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.6 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.2 },
+            // 陪在一个陌生人左右
+            { note: 'D5', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 0.6 },
+            { note: 'D4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 走过渐渐熟悉的街头
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 1.0 },
+            // 十年之后
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.6 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.2 },
+            // 我们是朋友
+            { note: 'D5', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 还可以问候
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 只是那种温柔
+            { note: 'D4', duration: 0.4 }, { note: 'E4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            // 再也找不到拥抱的理由
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.6 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.2 },
+            // 情人最后难免沦为朋友
+            { note: 'D5', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 0.6 },
+            { note: 'D4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            { note: 'D4', duration: 0.4 }, { note: 'E4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'A4', duration: 0.4 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.0 },
+            { note: 'G4', duration: 0.4 }, { note: 'A4', duration: 0.4 },
+            { note: 'B4', duration: 0.4 }, { note: 'D5', duration: 0.4 },
+            { note: 'B4', duration: 0.6 }, { note: 'A4', duration: 0.6 },
+            { note: 'G4', duration: 0.6 }, { note: 'E4', duration: 1.2 },
+            // 尾奏
+            { note: 'G4', duration: 0.6 }, { note: 'B4', duration: 0.6 },
+            { note: 'D5', duration: 0.8 }, { note: 'G5', duration: 1.5 },
+            { note: 'G4', duration: 0.6 }, { note: 'B4', duration: 0.6 },
+            { note: 'D5', duration: 0.8 }, { note: 'G5', duration: 2.0 }
+        ];
+
+        const noteFreq = {
+            'D4': 293.66, 'E4': 329.63, 'F4s': 369.99, 'G4': 392.00,
+            'A4': 440.00, 'B4': 493.88, 'D5': 587.33, 'G5': 783.99
+        };
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playNote(freq, duration, startTime) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+
+            // 钢琴式包络
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(0.12, startTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.08, startTime + duration * 0.3);
+            gain.gain.exponentialRampToValueAtTime(0.01, startTime + duration * 0.9);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        function playMelody() {
+            if (!audioCtx || !isPlaying) return;
+
+            const now = audioCtx.currentTime;
+            let t = now;
+
+            melody.forEach(item => {
+                if (noteFreq[item.note]) {
+                    playNote(noteFreq[item.note], item.duration * 0.85, t);
+                }
+                t += item.duration;
+            });
+
+            // 循环播放
+            const totalDuration = melody.reduce((sum, item) => sum + item.duration, 0);
+            musicTimer = setTimeout(() => {
+                if (isPlaying) playMelody();
+            }, totalDuration * 1000);
+        }
+
+        function startMusic() {
+            initAudio();
+            isPlaying = true;
+            playMelody();
+            updateMusicUI();
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            if (musicTimer) clearTimeout(musicTimer);
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function updateMusicUI() {
+            const ctrl = document.getElementById('musicControl');
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+
+            if (isPlaying) {
+                ctrl.classList.remove('paused');
+                icon.textContent = '🎵';
+                text.textContent = '十年';
+            } else {
+                ctrl.classList.add('paused');
+                icon.textContent = '🔇';
+                text.textContent = '暂停';
+            }
+        }
+
+        // 进入页面
+        function enterPage() {
+            startMusic();
+            document.getElementById('coverPage').classList.add('hidden');
+            document.getElementById('mainPage').classList.add('active');
+            document.getElementById('musicControl').classList.add('active');
+
+            setTimeout(() => {
+                createConfetti();
+            }, 600);
+        }
+
+        // 打开信件
+        function openLetter() {
+            const overlay = document.getElementById('letterOverlay');
+            overlay.classList.add('show');
+            createConfetti();
+
+            // 播放和弦音效
+            if (audioCtx) {
+                const now = audioCtx.currentTime;
+                [392, 493.88, 587.33].forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.08, now + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.8);
+                    osc.start(now + i * 0.1);
+                    osc.stop(now + i * 0.1 + 0.8);
+                });
+            }
+        }
+
+        // 关闭信件
+        function closeLetter(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('letterOverlay').classList.remove('show');
+        }
+
+        // 创建星空
+        function createStars() {
+            const container = document.getElementById('starBg');
+            for (let i = 0; i < 60; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.setProperty('--opacity', Math.random() * 0.7 + 0.3);
+                star.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(star);
+            }
+
+            // 流星
+            for (let i = 0; i < 3; i++) {
+                const shooting = document.createElement('div');
+                shooting.className = 'shooting-star';
+                shooting.style.left = (Math.random() * 50 + 50) + '%';
+                shooting.style.top = (Math.random() * 30) + '%';
+                shooting.style.animationDelay = (Math.random() * 5 + 3) + 's';
+                shooting.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(shooting);
+            }
+        }
+
+        // 礼花
+        function createConfetti() {
+            const colors = ['#e94560', '#ffd700', '#533483', '#48dbfb', '#ff9ff3', '#1dd1a1'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = (Math.random() * 6 + 4) + 'px';
+                confetti.style.height = (Math.random() * 6 + 4) + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.animationDelay = (Math.random() * 0.3) + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // 初始化
+        createStars();
+
+        // 微信分享标题优化（如果通过JSBridge）
+        document.addEventListener('WeixinJSBridgeReady', function() {
+            // 微信环境准备就绪
+        }, false);
+    </script>
+</body>
+</html>
